@@ -28,10 +28,12 @@ var SNAPSHOT_LEGACY = /*@SNAPSHOT_LEGACY@*/ null;
 var SNAPSHOT_9_1_76 = /*@SNAPSHOT_9_1_76@*/ null;
 var SNAPSHOT_SWITCH_VERSION = [9, 1, 76];
 
-// Assignments bound to the account: a snapshot taken from another cohort would hide the chat UI.
+// Keep account-specific messaging and seasonal Wrapped assignments from the server.
 var LIVE_ASSIGNMENT_KEYS = {
   "ios-campfire-properties-impl.campfire_feature_enabled": true,
   "ios-feature-sidedrawer-platform.is_list_page_enabled": true,
+  "ios-system-campaigns.wrapped_routing_destination": true,
+  "ios-betamax-sdkintegration.kub_on_wrapped_enabled": true,
 };
 
 // Real account entitlements: the server rejects the operation anyway, spoofing them only breaks the UI.

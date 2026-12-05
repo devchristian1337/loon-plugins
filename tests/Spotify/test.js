@@ -269,4 +269,41 @@ test("non-200, empty and unexpected responses pass through", () => {
   assert.deepStrictEqual(Object.keys(run(ld(2, ld(2, str(1, "error")))).result), [], "bootstrap error wrapper passes through");
 });
 
+test("Wrapped assignments use live server values on both snapshots and configuration paths", () => {
+  const route = "ios-system-campaigns.wrapped_routing_destination";
+  const media = "ios-betamax-sdkintegration.kub_on_wrapped_enabled";
+  const isWrapped = (f) => {
+    if (f.no !== 3) return false;
+    const id = fields(one(fields(f.payload), 1).payload);
+    const key = one(id, 1).payload.toString() + "." + one(id, 2).payload.toString();
+    return key === route || key === media;
+  };
+  const liveRoute = assigned("ios-system-campaigns", "wrapped_routing_destination", "fixture-live-route");
+  const liveMedia = assigned("ios-betamax-sdkintegration", "kub_on_wrapped_enabled", false);
+  const live = msg(configuration, liveRoute, liveMedia);
+  const wrapUcs = (conf) => msg(ld(1, ld(1, conf)), ld(3, attributes));
+  const wrapCustomize = (conf) => ld(1, wrapUcs(conf));
+  const wrapBootstrap = (conf) => ld(2, ld(1, ld(1, wrapCustomize(conf))));
+  const payload = (b, no) => one(fields(b), no).payload;
+  const cases = [
+    ["bootstrap/v1/bootstrap", wrapBootstrap, (b) => payload(payload(payload(payload(payload(payload(b, 2), 1), 1), 1), 1), 1)],
+    ["user-customization-service/v1/customize", wrapCustomize, (b) => payload(payload(payload(b, 1), 1), 1)],
+    ["remote-config-resolver/v3/configuration", (c) => ld(1, c), (b) => payload(b, 1)],
+    ["remote-config-resolver/v3/configuration", (c) => c, (b) => b],
+  ];
+  for (const ua of ["Spotify/9.0.48 iOS/18.5", "Spotify/9.2.6 iOS/26.2"]) {
+    for (const [endpoint, wrap, unwrap] of cases) {
+      const options = { url: "https://spclient.wg.spotify.com/" + endpoint, ua };
+      const withLive = fields(unwrap(decodeOutput(run(wrap(live), options).result)));
+      const withoutLive = fields(unwrap(decodeOutput(run(wrap(configuration), options).result)));
+      const actual = withLive.filter(isWrapped).map((f) => f.payload);
+      assert.deepStrictEqual(actual, [one(fields(liveRoute), 3).payload, one(fields(liveMedia), 3).payload],
+        "server Wrapped values and metadata must be preserved");
+      assert.ok(!withoutLive.some(isWrapped), "absent Wrapped assignments must not be synthesized");
+      assert.deepStrictEqual(withLive.filter((f) => !isWrapped(f)), withoutLive,
+        "unrelated configuration fields must not change");
+    }
+  }
+});
+
 console.log(passed + " tests passed");
