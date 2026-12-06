@@ -50,7 +50,7 @@
 ### Spotify Plugin
 
 - 🚫 Remove playback, Home, Search and scroll advertisements
-- 🧹 Optional switches to hide the discovery feed on the Now Playing screen, the membership info and the AI DJ entry
+- 🧹 Optional switches to hide the discovery feed on the Now Playing screen, the membership info, the AI DJ entry and the podcast recommendations on Home ("Episodes to try" and similar)
 - ⚙️ Local protobuf override by default (Premium configuration snapshot chosen by app version: 9.1.76+ or older, with the ad, upsell and capping flags fixed afterwards), also on the configuration and account attribute refreshes introduced by app 9.1.98
 - ⚠️ Note: Audio quality cannot be set to "Very High"
 
