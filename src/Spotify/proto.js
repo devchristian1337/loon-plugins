@@ -28,12 +28,15 @@ var SNAPSHOT_LEGACY = /*@SNAPSHOT_LEGACY@*/ null;
 var SNAPSHOT_9_1_76 = /*@SNAPSHOT_9_1_76@*/ null;
 var SNAPSHOT_SWITCH_VERSION = [9, 1, 76];
 
-// Keep account-specific messaging and seasonal Wrapped assignments from the server.
+// Assignments taken from the server instead of the snapshot.
+// "server": only the server value is kept; when the server omits it, the app default applies.
+// "fallback": the server value wins when present, otherwise the snapshot value stays. Wrapped
+// needs a routing destination: without one the app does nothing when Wrapped is opened.
 var LIVE_ASSIGNMENT_KEYS = {
-  "ios-campfire-properties-impl.campfire_feature_enabled": true,
-  "ios-feature-sidedrawer-platform.is_list_page_enabled": true,
-  "ios-system-campaigns.wrapped_routing_destination": true,
-  "ios-betamax-sdkintegration.kub_on_wrapped_enabled": true,
+  "ios-campfire-properties-impl.campfire_feature_enabled": "server",
+  "ios-feature-sidedrawer-platform.is_list_page_enabled": "server",
+  "ios-system-campaigns.wrapped_routing_destination": "fallback",
+  "ios-betamax-sdkintegration.kub_on_wrapped_enabled": "fallback",
 };
 
 // Real account entitlements: the server rejects the operation anyway, spoofing them only breaks the UI.
@@ -415,13 +418,16 @@ function applyRules(values, stats) {
   }
 }
 function patchConfiguration(payload, snapshot, stats) {
-  var fields = parseFields(payload), live = [], values = [], others = [];
+  var fields = parseFields(payload), live = [], liveKeys = {}, values = [], others = [];
   for (var i = 0; i < fields.length; i++) {
     var f = fields[i];
     if (f.no === 3 && f.wire === 2) {
-      var v = decodeAssignedValue(f.payload);
+      var v = decodeAssignedValue(f.payload), key = v.scope + "." + v.name;
       values.push(v);
-      if (LIVE_ASSIGNMENT_KEYS[v.scope + "." + v.name] === true) live.push(v);
+      if (LIVE_ASSIGNMENT_KEYS.hasOwnProperty(key)) {
+        live.push(v);
+        liveKeys[key] = true;
+      }
     } else others.push(f);
   }
   stats.serverValues = values.length;
@@ -431,7 +437,8 @@ function patchConfiguration(payload, snapshot, stats) {
     out.push(encodeVarintField(2, Number(snapshot.fetchTimeMillis)));
     values = snapshotValues(snapshot);
     for (var k = values.length - 1; k >= 0; k--) {
-      if (LIVE_ASSIGNMENT_KEYS[values[k].scope + "." + values[k].name] === true) values.splice(k, 1);
+      var snapKey = values[k].scope + "." + values[k].name, mode = LIVE_ASSIGNMENT_KEYS[snapKey];
+      if (mode === "server" || (mode === "fallback" && liveKeys[snapKey] === true)) values.splice(k, 1);
     }
     for (var l = 0; l < live.length; l++) values.push(live[l]);
     stats.live = live.length;
