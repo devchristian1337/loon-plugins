@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-iOS-blue" alt="Platform iOS" />
-  <img src="https://img.shields.io/badge/Loon-v3.2.6+-orange" alt="Loon v3.2.6+" />
+  <img src="https://img.shields.io/badge/Loon-v3.3.4+-orange" alt="Loon v3.3.4+" />
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License MIT" />
 </p>
 
@@ -22,6 +22,7 @@
 - [Troubleshooting](#troubleshooting)
 - [Updates](#updates)
 - [Star History](#star-history)
+- [Development](#development)
 - [Disclaimer](#disclaimer)
 - [License](#license)
 - [Author](#author)
@@ -50,7 +51,7 @@
 
 - 🚫 Remove playback, Home, Search and scroll advertisements
 - 🧹 Optional switches to hide the discovery feed on the Now Playing screen, the membership info and the AI DJ entry
-- ⚙️ Local protobuf override by default (Premium configuration snapshot chosen by app version: 9.1.76+ or older, with the ad, upsell and capping flags fixed afterwards), also on the configuration and account attribute refreshes introduced by app 9.1.98; remote modification available as an alternative switch
+- ⚙️ Local protobuf override by default (Premium configuration snapshot chosen by app version: 9.1.76+ or older, with the ad, upsell and capping flags fixed afterwards), also on the configuration and account attribute refreshes introduced by app 9.1.98
 - ⚠️ Note: Audio quality cannot be set to "Very High"
 
 ### YouTube Plugin
@@ -91,15 +92,15 @@ The script is tested against anonymized fixtures: run `npm test` from the reposi
 
 ## 📝 Requirements
 
-- iOS device with [Loon](https://apps.apple.com/app/loon/id1373567447) installed (version 3.2.6 or newer, 3.5.1 or newer for the YouTube and Spotify plugins)
+- iOS device with [Loon](https://apps.apple.com/app/loon/id1373567447) installed (version 3.3.4 or newer, 3.5.1 or newer for the YouTube and Spotify plugins)
 - QUIC fallback protection enabled in Loon settings
-- MITM enabled with a trusted certificate for Spotify, YouTube, SoundCloud and Tinder
+- MITM enabled with a trusted certificate for Spotify, YouTube, SoundCloud, Tinder and X
 - Not supported on tvOS devices
 - For Spotify: log in again after enabling the plugin
 
 ## 📲 Installation
 
-1. Make sure you have [Loon](https://apps.apple.com/app/loon/id1373567447) installed (v3.2.6+)
+1. Make sure you have [Loon](https://apps.apple.com/app/loon/id1373567447) installed (v3.3.4+)
 2. Enable QUIC fallback protection in Loon settings
 3. Click on the download link for the desired plugin:
    - [Badoo AdBlock Plugin](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/Badoo.lpx)
@@ -107,8 +108,9 @@ The script is tested against anonymized fixtures: run `npm test` from the reposi
    - [YouTube Plugin](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/YouTube.lpx)
    - [SoundCloud Plugin](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/SoundCloud.lpx)
    - [Tinder AdBlock Plugin](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/Tinder.lpx)
+   - [X AdBlock Plugin](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/X.lpx)
 4. Loon will prompt you to add the plugin - confirm by tapping "Add Plugin"
-5. For YouTube and Spotify, you can configure plugin settings in the Loon app
+5. For YouTube, Spotify, SoundCloud and X, you can configure plugin settings in the Loon app
 6. Restart the respective app
 7. Wait a few moments for the plugin to take effect
 
@@ -132,7 +134,6 @@ These plugins use various techniques to enhance your app experience:
 **Spotify Plugin Issues:**
 
 - Log in again after enabling the plugin
-- Enable only one of the two protobuf scripts, not both
 - Restart the app and wait a few minutes for changes to take effect
 - Some premium features may still be unavailable (e.g., very high audio quality)
 - After a Spotify update, update the plugin in Loon too: the configuration snapshot follows the app version
@@ -155,6 +156,13 @@ These plugins use various techniques to enhance your app experience:
 - Check that MITM is active for api.gotinder.com
 - Like limits and Gold features stay as they are: they are enforced by Tinder's servers
 
+**X AdBlock Plugin Issues:**
+
+- Use X from Safari or from the web app added to the Home Screen: the native X app is not supported
+- Check that MITM is active for x.com
+- Reload the timeline after enabling the plugin
+- Turn on the Debug log switch to see how many entries each response loses
+
 ## 🔄 Updates
 
 Check back regularly for updates to existing plugins and new additions to the collection.
@@ -171,21 +179,23 @@ Check back regularly for updates to existing plugins and new additions to the co
 
 ## 🛠️ Development
 
-The YouTube scripts are built from readable sources:
+The YouTube and Spotify scripts are built from readable sources:
 
-- `src/YouTube/request.js` and `src/YouTube/response.js` are the sources, with section comments.
-- `Scripts/YouTube/*.min.js` are generated with [terser](https://github.com/terser/terser): run `npm install` once, then `npm run build` from the repository root after every change to the sources.
-- Never edit the minified files by hand: the header of each one carries the SHA-256 of the source it was built from.
+- `src/YouTube/request.js` and `src/YouTube/response.js` are the sources of `Scripts/YouTube/*.min.js`.
+- `src/Spotify/proto.js` and the configuration snapshots in `src/Spotify/config` are the sources of `Scripts/Spotify/spot-proto-ev3.js`.
+- The scripts are generated with [terser](https://github.com/terser/terser): run `npm install` once, then `npm run build` from the repository root after every change to the sources.
+- Never edit the generated files by hand: the header of each one carries the SHA-256 of the source it was built from.
+- Run `npm test` from the repository root to test the X and Spotify scripts against their fixtures.
 
 ## ⚠️ Disclaimer
 
 These plugins are for personal use only. Use at your own risk. The developer is not responsible for any issues that may arise from using these plugins, including but not limited to account restrictions or app functionality.
 
-The plugins are not affiliated with Badoo, Spotify, YouTube, SoundCloud, Tinder, or their parent companies in any way.
+The plugins are not affiliated with Badoo, Spotify, YouTube, SoundCloud, Tinder, X, or their parent companies in any way.
 
 ## 📄 License
 
-MIT License
+[MIT License](LICENSE)
 
 ## 👨‍💻 Author
 
