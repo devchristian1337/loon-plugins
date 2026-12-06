@@ -269,7 +269,7 @@ test("non-200, empty and unexpected responses pass through", () => {
   assert.deepStrictEqual(Object.keys(run(ld(2, ld(2, str(1, "error")))).result), [], "bootstrap error wrapper passes through");
 });
 
-test("Wrapped assignments use live server values on both snapshots and configuration paths", () => {
+test("Wrapped assignments use live server values, or keep the snapshot ones when the server omits them", () => {
   const route = "ios-system-campaigns.wrapped_routing_destination";
   const media = "ios-betamax-sdkintegration.kub_on_wrapped_enabled";
   const isWrapped = (f) => {
@@ -299,8 +299,22 @@ test("Wrapped assignments use live server values on both snapshots and configura
       const actual = withLive.filter(isWrapped).map((f) => f.payload);
       assert.deepStrictEqual(actual, [one(fields(liveRoute), 3).payload, one(fields(liveMedia), 3).payload],
         "server Wrapped values and metadata must be preserved");
-      assert.ok(!withoutLive.some(isWrapped), "absent Wrapped assignments must not be synthesized");
-      assert.deepStrictEqual(withLive.filter((f) => !isWrapped(f)), withoutLive,
+      const snapshot = ua.startsWith("Spotify/9.0.") ? SNAPSHOT_LEGACY : SNAPSHOT_NEW;
+      const expected = snapshot.assignedValues
+        .filter((v) => [route, media].includes(v.scope + "." + v.name))
+        .map((v) => v.scope + "." + v.name + "=" + (v.enumValue !== undefined ? v.enumValue : v.boolValue));
+      const kept = withoutLive.filter(isWrapped).map((f) => {
+        const d = fields(f.payload);
+        const id = fields(one(d, 1).payload);
+        const key = one(id, 1).payload.toString() + "." + one(id, 2).payload.toString();
+        const e = one(d, 5), b = one(d, 3);
+        const value = e ? one(fields(e.payload), 1).payload.toString() : (b && fields(b.payload).length ? one(fields(b.payload), 1).value === 1 : false);
+        return key + "=" + value;
+      });
+      assert.ok(expected.length === 2, "both snapshots must carry the Wrapped assignments");
+      assert.deepStrictEqual(kept.sort(), expected.sort(),
+        "without server Wrapped values the snapshot ones must stay, or Wrapped does not open");
+      assert.deepStrictEqual(withLive.filter((f) => !isWrapped(f)), withoutLive.filter((f) => !isWrapped(f)),
         "unrelated configuration fields must not change");
     }
   }
