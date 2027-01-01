@@ -190,6 +190,15 @@ The YouTube and Spotify scripts are built from readable sources:
 - Never edit the generated files by hand: the header of each one carries the SHA-256 of the source it was built from.
 - Run `npm test` from the repository root to test the X, Spotify, YouTube, SoundCloud, Tinder and Badoo scripts against their fixtures.
 
+### Changelog
+
+The [changelog page](https://loon-plugins.vercel.app/changelog) of the site is built from `changelog.json`. With every change that users can notice:
+
+1. Update `#!date` in the `.lpx` file.
+2. Add an entry at the top of `changelog.json`, with a new `id`, the `plugins`, the same `date`, the `type` (`new`, `improved` or `fixed`) and the `text` in the six languages. `commit` is optional: leave it out when the entry is part of the same commit as the change.
+3. Run `npm test`: it fails when a plugin has a `#!date` newer than its latest entry, or when a language is missing.
+4. Push to `main`, wait 5 minutes for the GitHub cache, then redeploy the site.
+
 ## ⚠️ Disclaimer
 
 These plugins are for personal use only. Use at your own risk. The developer is not responsible for any issues that may arise from using these plugins, including but not limited to account restrictions or app functionality.

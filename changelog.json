@@ -1,0 +1,362 @@
+[
+  {
+    "id": "badooRewarded",
+    "plugins": ["badoo"],
+    "date": "2027-01-01",
+    "type": "fixed",
+    "commit": "9bec134",
+    "text": {
+      "en": "The rewarded videos, such as the one that unlocks a Crush, load again. The plugin now needs MITM with a trusted certificate.",
+      "zh": "奖励视频（例如用于解锁 Crush 的视频）可以重新加载。插件现在需要开启 MITM 并信任证书。",
+      "es": "Los vídeos con recompensa, como el que desbloquea un Crush, vuelven a cargarse. El plugin ahora necesita MITM con un certificado de confianza.",
+      "de": "Belohnungsvideos, etwa das zum Freischalten eines Crush, werden wieder geladen. Das Plugin braucht jetzt MITM mit einem vertrauenswürdigen Zertifikat.",
+      "fr": "Les vidéos avec récompense, comme celle qui débloque un Crush, se chargent à nouveau. Le plugin a maintenant besoin de MITM avec un certificat approuvé.",
+      "it": "I video premiati, come quello che sblocca un Crush, si caricano di nuovo. Il plugin ora richiede il MITM con un certificato attendibile."
+    }
+  },
+  {
+    "id": "soundcloudAdServers",
+    "plugins": ["soundcloud"],
+    "date": "2027-01-01",
+    "type": "improved",
+    "commit": "5f9535a",
+    "text": {
+      "en": "The ad servers that the app contacts at launch are now blocked.",
+      "zh": "现在会屏蔽应用启动时连接的广告服务器。",
+      "es": "Ahora se bloquean los servidores de publicidad que la app contacta al abrirse.",
+      "de": "Die Werbeserver, die die App beim Start kontaktiert, werden jetzt blockiert.",
+      "fr": "Les serveurs publicitaires que l'application contacte au lancement sont maintenant bloqués.",
+      "it": "I server pubblicitari che l'app contatta all'avvio ora vengono bloccati."
+    }
+  },
+  {
+    "id": "soundcloudErrors",
+    "plugins": ["soundcloud"],
+    "date": "2027-01-01",
+    "type": "fixed",
+    "commit": "86b9861",
+    "text": {
+      "en": "The plugin no longer alters SoundCloud's error responses, and keeps the app features it does not know instead of removing them.",
+      "zh": "插件不再改动 SoundCloud 的错误响应，并会保留它不认识的应用功能，而不是将其移除。",
+      "es": "El plugin ya no altera las respuestas de error de SoundCloud y conserva las funciones de la app que no conoce en lugar de quitarlas.",
+      "de": "Das Plugin verändert die Fehlerantworten von SoundCloud nicht mehr und behält App-Funktionen, die es nicht kennt, statt sie zu entfernen.",
+      "fr": "Le plugin ne modifie plus les réponses d'erreur de SoundCloud et conserve les fonctions de l'application qu'il ne connaît pas au lieu de les supprimer.",
+      "it": "Il plugin non modifica più le risposte di errore di SoundCloud e mantiene le funzioni dell'app che non conosce, invece di rimuoverle."
+    }
+  },
+  {
+    "id": "spotifyPodcasts",
+    "plugins": ["spotify"],
+    "date": "2026-12-06",
+    "type": "new",
+    "commit": "b887f0d",
+    "text": {
+      "en": "New switch to hide the podcast recommendations on Home. It is off by default.",
+      "zh": "新增开关，可隐藏首页的播客推荐，默认关闭。",
+      "es": "Nuevo interruptor para ocultar los podcasts recomendados en Inicio. Está desactivado por defecto.",
+      "de": "Neuer Schalter zum Ausblenden der Podcast-Empfehlungen auf der Startseite. Standardmäßig ist er aus.",
+      "fr": "Nouvelle option pour masquer les podcasts recommandés sur l'Accueil. Elle est désactivée par défaut.",
+      "it": "Nuovo interruttore per nascondere i podcast consigliati nella Home. È disattivato di default."
+    }
+  },
+  {
+    "id": "spotifySearch",
+    "plugins": ["spotify"],
+    "date": "2026-12-06",
+    "type": "fixed",
+    "commit": "c8ea8bc",
+    "text": {
+      "en": "The \"Sponsored recommendation\" on the Search page is removed again (Spotify 9.2.6).",
+      "zh": "再次移除搜索页的“赞助推荐”（Spotify 9.2.6）。",
+      "es": "La \"Recomendación patrocinada\" de la página Buscar se vuelve a eliminar (Spotify 9.2.6).",
+      "de": "Die \"Gesponserte Empfehlung\" auf der Suchseite wird wieder entfernt (Spotify 9.2.6).",
+      "fr": "La \"Recommandation sponsorisée\" de la page Rechercher est de nouveau supprimée (Spotify 9.2.6).",
+      "it": "La \"Raccomandazione sponsorizzata\" nella pagina Cerca viene di nuovo rimossa (Spotify 9.2.6)."
+    }
+  },
+  {
+    "id": "spotifyWrapped",
+    "plugins": ["spotify"],
+    "date": "2026-12-06",
+    "type": "fixed",
+    "commit": "15d6d23",
+    "text": {
+      "en": "Tapping Wrapped opens it again.",
+      "zh": "点按 Wrapped 又可以正常打开了。",
+      "es": "Al tocar Wrapped, vuelve a abrirse.",
+      "de": "Wrapped lässt sich wieder durch Antippen öffnen.",
+      "fr": "Toucher Wrapped l'ouvre de nouveau.",
+      "it": "Toccando Wrapped, la pagina si apre di nuovo."
+    }
+  },
+  {
+    "id": "spotifyRemotePatch",
+    "plugins": ["spotify"],
+    "date": "2026-12-06",
+    "type": "improved",
+    "commit": "7e95a1d",
+    "text": {
+      "en": "Removed the \"Remote config modification\" switch: it has had no effect since Spotify 9.1.98.",
+      "zh": "移除“Remote config modification”开关：自 Spotify 9.1.98 起它已不再生效。",
+      "es": "Eliminado el interruptor \"Remote config modification\": no tenía efecto desde Spotify 9.1.98.",
+      "de": "Schalter \"Remote config modification\" entfernt: Er hatte seit Spotify 9.1.98 keine Wirkung mehr.",
+      "fr": "Option \"Remote config modification\" supprimée : elle n'avait plus d'effet depuis Spotify 9.1.98.",
+      "it": "Rimosso l'interruttore \"Remote config modification\": non aveva più effetto da Spotify 9.1.98."
+    }
+  },
+  {
+    "id": "xScope",
+    "plugins": ["x"],
+    "date": "2026-12-06",
+    "type": "improved",
+    "commit": "7e95a1d",
+    "text": {
+      "en": "The plugin now acts only on x.com, the one address it works on. The ads it removes are the same.",
+      "zh": "插件现在只作用于 x.com，即它唯一生效的地址。移除的广告不变。",
+      "es": "El plugin ahora actúa solo en x.com, la única dirección en la que funciona. Los anuncios que elimina son los mismos.",
+      "de": "Das Plugin greift jetzt nur noch auf x.com ein, der einzigen Adresse, auf der es funktioniert. Die entfernte Werbung bleibt dieselbe.",
+      "fr": "Le plugin n'agit plus que sur x.com, la seule adresse où il fonctionne. Les publicités supprimées restent les mêmes.",
+      "it": "Il plugin ora agisce solo su x.com, l'unico indirizzo su cui funziona. Le pubblicità rimosse sono le stesse."
+    }
+  },
+  {
+    "id": "spotifyConfig",
+    "plugins": ["spotify"],
+    "date": "2026-11-10",
+    "type": "fixed",
+    "commit": "a9d9792",
+    "text": {
+      "en": "Ads and the free tier no longer come back after updating the app: the configuration now follows the Spotify version (9.1.76 and newer).",
+      "zh": "更新应用后，广告和免费版限制不会再出现：配置现在会匹配 Spotify 的版本（9.1.76 及以上）。",
+      "es": "Los anuncios y el plan gratuito ya no vuelven al actualizar la app: la configuración ahora sigue la versión de Spotify (9.1.76 y posteriores).",
+      "de": "Werbung und Gratis-Tarif kommen nach einem App-Update nicht mehr zurück: Die Konfiguration richtet sich jetzt nach der Spotify-Version (ab 9.1.76).",
+      "fr": "Les publicités et l'offre gratuite ne reviennent plus après une mise à jour de l'app : la configuration suit désormais la version de Spotify (9.1.76 et ultérieures).",
+      "it": "La pubblicità e il piano gratuito non tornano più dopo l'aggiornamento dell'app: la configurazione ora segue la versione di Spotify (dalla 9.1.76 in poi)."
+    }
+  },
+  {
+    "id": "youtubeSearchScroll",
+    "plugins": ["youtube"],
+    "date": "2026-11-07",
+    "type": "fixed",
+    "commit": "f403d11",
+    "text": {
+      "en": "Removed the ads in the search results loaded while scrolling.",
+      "zh": "移除滚动时加载的搜索结果中的广告。",
+      "es": "Eliminados los anuncios en los resultados de búsqueda que se cargan al desplazarse.",
+      "de": "Werbung in den Suchergebnissen entfernt, die beim Scrollen nachgeladen werden.",
+      "fr": "Suppression des publicités dans les résultats de recherche chargés pendant le défilement.",
+      "it": "Rimossa la pubblicità nei risultati di ricerca caricati durante lo scorrimento."
+    }
+  },
+  {
+    "id": "xRelease",
+    "plugins": ["x"],
+    "date": "2026-11-06",
+    "type": "new",
+    "commit": "b0c19b2",
+    "text": {
+      "en": "First release: removes promoted posts and ad carousels from the Home timeline of the web app. Hiding \"Who to follow\" and the message prompts is optional.",
+      "zh": "首个版本：移除网页版主页时间线中的推广帖子和广告轮播。可选择隐藏“推荐关注”和私信提示。",
+      "es": "Primera versión: elimina las publicaciones promocionadas y los carruseles de anuncios de la cronología de Inicio de la web app. Ocultar \"A quién seguir\" y los avisos de mensajes es opcional.",
+      "de": "Erste Version: entfernt gesponserte Beiträge und Werbekarussells aus der Start-Timeline der Web-App. \"Wem folgen?\" und Nachrichtenhinweise lassen sich optional ausblenden.",
+      "fr": "Première version : supprime les posts sponsorisés et les carrousels publicitaires du fil d'accueil de l'app web. Masquer \"Qui suivre\" et les invitations aux messages est facultatif.",
+      "it": "Prima versione: rimuove i post sponsorizzati e i caroselli pubblicitari dalla timeline Home della web app. Nascondere \"Chi seguire\" e gli inviti ai messaggi è facoltativo."
+    }
+  },
+  {
+    "id": "systems",
+    "plugins": ["badoo", "spotify", "youtube", "soundcloud", "tinder"],
+    "date": "2026-11-01",
+    "type": "improved",
+    "commit": "3b5ee97",
+    "text": {
+      "en": "The plugins now declare the systems they support: iPhone, iPad and Mac. Apple TV is not supported.",
+      "zh": "插件现在会声明支持的系统：iPhone、iPad 和 Mac。不支持 Apple TV。",
+      "es": "Los plugins ahora declaran los sistemas compatibles: iPhone, iPad y Mac. Apple TV no es compatible.",
+      "de": "Die Plugins geben jetzt an, welche Systeme sie unterstützen: iPhone, iPad und Mac. Apple TV wird nicht unterstützt.",
+      "fr": "Les plugins déclarent maintenant les systèmes pris en charge : iPhone, iPad et Mac. L'Apple TV n'est pas prise en charge.",
+      "it": "I plugin ora dichiarano i sistemi supportati: iPhone, iPad e Mac. Apple TV non è supportata."
+    }
+  },
+  {
+    "id": "youtubeShorts",
+    "plugins": ["youtube"],
+    "date": "2026-11-01",
+    "type": "new",
+    "commit": "cecb505",
+    "text": {
+      "en": "New switch to hide the Shorts shelves everywhere, search results included.",
+      "zh": "新增开关，可在所有位置隐藏 Shorts，包括搜索结果。",
+      "es": "Nuevo interruptor para ocultar los Shorts en todas partes, incluidos los resultados de búsqueda.",
+      "de": "Neuer Schalter, um Shorts überall auszublenden, auch in den Suchergebnissen.",
+      "fr": "Nouvelle option pour masquer les Shorts partout, y compris dans les résultats de recherche.",
+      "it": "Nuovo interruttore per nascondere gli Shorts ovunque, anche nei risultati di ricerca."
+    }
+  },
+  {
+    "id": "spotifySwitches",
+    "plugins": ["spotify"],
+    "date": "2026-11-01",
+    "type": "improved",
+    "commit": "cecb505",
+    "text": {
+      "en": "The discovery feed, the membership info and the AI DJ can now be hidden or kept, each with its own switch.",
+      "zh": "发现信息流、会员信息和 AI DJ 现在各有独立开关，可选择隐藏或保留。",
+      "es": "El feed de descubrimiento, la información de la suscripción y el AI DJ ahora se pueden ocultar o mantener, cada uno con su propio interruptor.",
+      "de": "Entdecken-Feed, Abo-Informationen und AI DJ lassen sich jetzt jeweils mit einem eigenen Schalter ausblenden oder behalten.",
+      "fr": "Le fil de découverte, les informations d'abonnement et l'AI DJ peuvent désormais être masqués ou conservés, chacun avec sa propre option.",
+      "it": "Il feed di scoperta, le informazioni sull'abbonamento e l'AI DJ ora si possono nascondere o mantenere, ognuno con il proprio interruttore."
+    }
+  },
+  {
+    "id": "soundcloudSwitch",
+    "plugins": ["soundcloud"],
+    "date": "2026-11-01",
+    "type": "improved",
+    "commit": "cecb505",
+    "text": {
+      "en": "New switch to choose whether to hide the Upgrade tab and the \"listen without ads\" badge.",
+      "zh": "新增开关，可选择是否隐藏 Upgrade 标签页和“无广告收听”徽章。",
+      "es": "Nuevo interruptor para elegir si ocultar la pestaña Upgrade y la insignia \"escucha sin anuncios\".",
+      "de": "Neuer Schalter, um den Upgrade-Tab und das Abzeichen \"Werbefrei hören\" wahlweise auszublenden.",
+      "fr": "Nouvelle option pour choisir de masquer ou non l'onglet Upgrade et le badge \"écouter sans publicité\".",
+      "it": "Nuovo interruttore per scegliere se nascondere la scheda Upgrade e il badge \"ascolta senza pubblicità\"."
+    }
+  },
+  {
+    "id": "youtubeBottomBar",
+    "plugins": ["youtube"],
+    "date": "2026-10-31",
+    "type": "new",
+    "commit": "67b7f31",
+    "text": {
+      "en": "New switches to hide the Shorts tab and the Create button from the bottom bar.",
+      "zh": "新增开关，可隐藏底部栏的 Shorts 标签页和创建按钮。",
+      "es": "Nuevos interruptores para ocultar la pestaña Shorts y el botón Crear de la barra inferior.",
+      "de": "Neue Schalter, um den Shorts-Tab und die Erstellen-Schaltfläche aus der unteren Leiste auszublenden.",
+      "fr": "Nouvelles options pour masquer l'onglet Shorts et le bouton Créer de la barre inférieure.",
+      "it": "Nuovi interruttori per nascondere la scheda Shorts e il pulsante Crea dalla barra inferiore."
+    }
+  },
+  {
+    "id": "youtubeHomeAd",
+    "plugins": ["youtube"],
+    "date": "2026-10-25",
+    "type": "fixed",
+    "commit": "f39d482",
+    "text": {
+      "en": "Removed the ad that appeared in the Home feed a few seconds after opening it.",
+      "zh": "移除打开首页几秒后出现的广告。",
+      "es": "Eliminado el anuncio que aparecía en Inicio unos segundos después de abrirlo.",
+      "de": "Werbung entfernt, die auf der Startseite einige Sekunden nach dem Öffnen erschien.",
+      "fr": "Suppression de la publicité qui apparaissait sur l'Accueil quelques secondes après l'ouverture.",
+      "it": "Rimossa la pubblicità che compariva nella Home qualche secondo dopo l'apertura."
+    }
+  },
+  {
+    "id": "youtubeBlocklist",
+    "plugins": ["youtube"],
+    "date": "2026-10-25",
+    "type": "improved",
+    "commit": "6ce6cb8",
+    "text": {
+      "en": "The hourly update of the remote channel blocklist now has its own switch, off by default.",
+      "zh": "远程频道屏蔽列表的每小时更新现在有独立开关，默认关闭。",
+      "es": "La actualización cada hora de la lista remota de canales bloqueados ahora tiene su propio interruptor, desactivado por defecto.",
+      "de": "Die stündliche Aktualisierung der externen Kanal-Sperrliste hat jetzt einen eigenen Schalter, der standardmäßig aus ist.",
+      "fr": "La mise à jour horaire de la liste distante des chaînes bloquées a désormais sa propre option, désactivée par défaut.",
+      "it": "L'aggiornamento orario della lista remota dei canali bloccati ora ha un proprio interruttore, disattivato di default."
+    }
+  },
+  {
+    "id": "youtubeSearch",
+    "plugins": ["youtube"],
+    "date": "2026-10-17",
+    "type": "fixed",
+    "commit": "fec56ec",
+    "text": {
+      "en": "Removed the sponsored results from search.",
+      "zh": "移除搜索中的赞助结果。",
+      "es": "Eliminados los resultados patrocinados de la búsqueda.",
+      "de": "Gesponserte Ergebnisse aus der Suche entfernt.",
+      "fr": "Suppression des résultats sponsorisés dans la recherche.",
+      "it": "Rimossi i risultati sponsorizzati dalla ricerca."
+    }
+  },
+  {
+    "id": "tinderRelease",
+    "plugins": ["tinder"],
+    "date": "2026-10-11",
+    "type": "new",
+    "commit": "3d33a92",
+    "text": {
+      "en": "First release: hides the ads in the card stack and the Gold and Platinum upsells.",
+      "zh": "首个版本：隐藏卡片中的广告以及 Gold 和 Platinum 升级推广。",
+      "es": "Primera versión: oculta los anuncios entre los perfiles y las ofertas de Gold y Platinum.",
+      "de": "Erste Version: blendet die Werbung zwischen den Profilen und die Angebote für Gold und Platinum aus.",
+      "fr": "Première version : masque les publicités entre les profils et les offres Gold et Platinum.",
+      "it": "Prima versione: nasconde la pubblicità tra i profili e gli inviti a passare a Gold e Platinum."
+    }
+  },
+  {
+    "id": "spotifyHomeAd",
+    "plugins": ["spotify"],
+    "date": "2026-10-08",
+    "type": "fixed",
+    "commit": "7ae0a25",
+    "text": {
+      "en": "Removed the video ad shown on Home below the shortcuts.",
+      "zh": "移除首页快捷方式下方的视频广告。",
+      "es": "Eliminado el anuncio de vídeo que se mostraba en Inicio debajo de los accesos directos.",
+      "de": "Videowerbung entfernt, die auf der Startseite unter den Schnellzugriffen erschien.",
+      "fr": "Suppression de la publicité vidéo affichée sur l'Accueil sous les raccourcis.",
+      "it": "Rimossa la pubblicità video mostrata nella Home sotto le scorciatoie."
+    }
+  },
+  {
+    "id": "soundcloudUpgrade",
+    "plugins": ["soundcloud"],
+    "date": "2026-10-08",
+    "type": "fixed",
+    "commit": "f61ad3a",
+    "text": {
+      "en": "The Upgrade tab and the \"listen without ads\" badge are hidden, also in SoundCloud 8.81.0.",
+      "zh": "隐藏 Upgrade 标签页和“无广告收听”徽章，同样适用于 SoundCloud 8.81.0。",
+      "es": "La pestaña Upgrade y la insignia \"escucha sin anuncios\" se ocultan, también en SoundCloud 8.81.0.",
+      "de": "Der Upgrade-Tab und das Abzeichen \"Werbefrei hören\" werden ausgeblendet, auch in SoundCloud 8.81.0.",
+      "fr": "L'onglet Upgrade et le badge \"écouter sans publicité\" sont masqués, y compris dans SoundCloud 8.81.0.",
+      "it": "La scheda Upgrade e il badge \"ascolta senza pubblicità\" vengono nascosti, anche in SoundCloud 8.81.0."
+    }
+  },
+  {
+    "id": "badooRelease",
+    "plugins": ["badoo"],
+    "date": "2026-10-07",
+    "type": "new",
+    "commit": "db6053c",
+    "text": {
+      "en": "First release: blocks the ad networks used by the app, without MITM.",
+      "zh": "首个版本：屏蔽应用使用的广告网络，无需 MITM。",
+      "es": "Primera versión: bloquea las redes publicitarias que usa la app, sin MITM.",
+      "de": "Erste Version: blockiert die Werbenetzwerke der App, ohne MITM.",
+      "fr": "Première version : bloque les réseaux publicitaires utilisés par l'app, sans MITM.",
+      "it": "Prima versione: blocca le reti pubblicitarie usate dall'app, senza MITM."
+    }
+  },
+  {
+    "id": "relaunch",
+    "plugins": ["spotify", "youtube", "soundcloud"],
+    "date": "2026-10-07",
+    "type": "improved",
+    "commit": "9f8b2ee",
+    "text": {
+      "en": "Plugins rewritten in English and moved to .lpx, Loon's official format.",
+      "zh": "插件以英文重写，并改用 Loon 的官方格式 .lpx。",
+      "es": "Plugins reescritos en inglés y pasados a .lpx, el formato oficial de Loon.",
+      "de": "Plugins auf Englisch neu geschrieben und auf .lpx umgestellt, das offizielle Format von Loon.",
+      "fr": "Plugins réécrits en anglais et passés au format .lpx, le format officiel de Loon.",
+      "it": "Plugin riscritti in inglese e passati a .lpx, il formato ufficiale di Loon."
+    }
+  }
+]
