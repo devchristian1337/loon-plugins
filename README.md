@@ -31,7 +31,7 @@
 
 | Plugin                                                                                                                                                                | Description                                   | Key Features                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------- |
-| [Badoo AdBlock](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/Badoo.lpx)   | Blocks the advertising SDKs used by Badoo     | Banner, interstitial and video ad removal, no MITM required      |
+| [Badoo AdBlock](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/Badoo.lpx)   | Blocks the advertising SDKs used by Badoo     | Banner and interstitial removal, rewarded videos kept            |
 | [Spotify](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/Spotify.lpx)       | Removes ads and unlocks some premium features | No ads, cleaner Home/Search/Now Playing, AI DJ removed           |
 | [YouTube](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/YouTube.lpx)       | Removes ads from the YouTube app              | Ad removal, background playback, subtitle translation, channel blocklist |
 | [SoundCloud](https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Plugins/SoundCloud.lpx) | Unlocks SoundCloud Go+ features               | Premium content and features, Upgrade tab and badge removed      |
@@ -43,8 +43,9 @@
 ### Badoo AdBlock Plugin
 
 - 🚫 Blocks the main mobile ad networks (AdMob, Meta Audience Network, AppLovin, Unity Ads, Vungle, InMobi, Mintegral, Pangle and others)
-- 🔒 Rule-based only, no MITM or certificate required
-- ⚠️ Note: Loon applies plugin rules to all traffic, so these ad networks are blocked in every app
+- 🎬 Keeps the rewarded videos served by Google (e.g. the one that unlocks a Crush): a script lets only those ad requests through
+- 🔒 Requires MITM on the two Google ad hosts; without a trusted certificate the Google ads are not blocked
+- ⚠️ Note: Loon applies the plugin to all traffic, so these ad networks are blocked in every app. The rewarded videos of Tinder go through Google too and keep working
 - ✅ Facebook login keeps working
 
 ### Spotify Plugin
@@ -95,7 +96,7 @@ The script is tested against anonymized fixtures: run `npm test` from the reposi
 
 - iOS device with [Loon](https://apps.apple.com/app/loon/id1373567447) installed (version 3.3.4 or newer, 3.5.1 or newer for the YouTube and Spotify plugins)
 - QUIC fallback protection enabled in Loon settings
-- MITM enabled with a trusted certificate for Spotify, YouTube, SoundCloud, Tinder and X
+- MITM enabled with a trusted certificate for Badoo, Spotify, YouTube, SoundCloud, Tinder and X
 - Not supported on tvOS devices
 - For Spotify: log in again after enabling the plugin
 
@@ -129,7 +130,8 @@ These plugins use various techniques to enhance your app experience:
 
 **Badoo AdBlock Plugin Issues:**
 
-- If ads still appear, force-close and reopen Badoo
+- If ads still appear, force-close and reopen Badoo, and check that MITM is active for pubads.g.doubleclick.net
+- If a rewarded video does not start, try again later: the other networks stay blocked, so fewer videos are available
 - Some sponsored content served from Badoo's own domains cannot be blocked without MITM
 
 **Spotify Plugin Issues:**
@@ -186,7 +188,7 @@ The YouTube and Spotify scripts are built from readable sources:
 - `src/Spotify/proto.js` and the configuration snapshots in `src/Spotify/config` are the sources of `Scripts/Spotify/spot-proto-ev3.js`.
 - The scripts are generated with [terser](https://github.com/terser/terser): run `npm install` once, then `npm run build` from the repository root after every change to the sources.
 - Never edit the generated files by hand: the header of each one carries the SHA-256 of the source it was built from.
-- Run `npm test` from the repository root to test the X, Spotify, YouTube, SoundCloud and Tinder scripts against their fixtures.
+- Run `npm test` from the repository root to test the X, Spotify, YouTube, SoundCloud, Tinder and Badoo scripts against their fixtures.
 
 ## ⚠️ Disclaimer
 

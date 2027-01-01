@@ -1,5 +1,5 @@
 #!name = Badoo AdBlock
-#!desc = Blocks the advertising SDKs used by the Badoo app (banners, interstitials, videos). No MITM required. Note: Loon applies plugin rules to all traffic, so these ad networks (AdMob, AppLovin, Unity Ads and others) are blocked in every app, including rewarded videos in games.
+#!desc = Blocks the ads of the Badoo app (banners, native ads, interstitials) and keeps the rewarded videos that unlock extras, served by Google. Requires MITM with a trusted certificate. Note: Loon applies the plugin to all traffic, so the other ad networks (AppLovin, Unity Ads, Vungle and others) are blocked in every app, including their rewarded videos.
 #!openUrl = https://loon-plugins.vercel.app
 #!author = devchristian1337
 #!tag = Badoo, AdBlock
@@ -7,14 +7,12 @@
 #!loon_version = 3.3.4(898)
 #!homepage = https://github.com/devchristian1337/loon-plugins/blob/main/README.md
 #!icon = https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/badoo-adblock.png
-#!date = 2026-11-01
+#!date = 2027-01-01
 
 [Rule]
-# Google AdMob / Ad Manager (main banner network used by Badoo)
-DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
-DOMAIN-SUFFIX,pubads.g.doubleclick.net,REJECT
+# Google AdMob / Ad Manager (main ad network used by Badoo). googleads and pubads.g.doubleclick.net are
+# filtered by the script below, and googlesyndication.com serves the rewarded videos: no rule for them.
 DOMAIN-SUFFIX,securepubads.g.doubleclick.net,REJECT
-DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN-SUFFIX,googleadservices.com,REJECT
 DOMAIN,imasdk.googleapis.com,REJECT
 
@@ -54,3 +52,14 @@ DOMAIN-SUFFIX,adnxs.com,REJECT
 DOMAIN-SUFFIX,rubiconproject.com,REJECT
 DOMAIN-SUFFIX,criteo.com,REJECT
 DOMAIN-SUFFIX,adcolony.com,REJECT
+
+[Rewrite]
+# AdSense ads of the web pages, requested from the same host as the in-app ones.
+^https:\/\/googleads\.g\.doubleclick\.net\/pagead\/ads(?:\?[^#]*)?$ reject
+
+[Script]
+# In-app ads: only the rewarded videos reach Google.
+http-request ^https:\/\/(?:pubads\.g\.doubleclick\.net\/gampad\/ads|googleads\.g\.doubleclick\.net\/mads\/gma)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Badoo/google-ads.js,requires-body=true,timeout=10,tag=Badoo Google ads
+
+[Mitm]
+hostname = pubads.g.doubleclick.net, googleads.g.doubleclick.net
