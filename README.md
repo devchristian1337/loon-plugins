@@ -69,6 +69,7 @@
 - 🔓 Unlock SoundCloud Go+ premium features
 - 🎵 Access to premium-only tracks and content
 - 🧹 Optionally removes the Upgrade tab and the "listen without ads" badge
+- 🚫 Blocks the ad servers the app contacts at launch (promoted content, Aditude and Prebid)
 
 ### Tinder AdBlock Plugin
 

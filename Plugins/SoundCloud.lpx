@@ -1,5 +1,5 @@
 #!name = SoundCloud
-#!desc = Unlocks SoundCloud Go+ features. Hiding the Upgrade tab and the "listen without ads" badge is optional.
+#!desc = Unlocks SoundCloud Go+ features and blocks the ad servers the app contacts. Hiding the Upgrade tab and the "listen without ads" badge is optional.
 #!openUrl = https://loon-plugins.vercel.app
 #!author = devchristian1337
 #!tag = SoundCloud, Premium
@@ -11,6 +11,13 @@
 
 [Argument]
 hide_upsells = switch,true,tag=Hide upgrade entry points,desc=Removes the Upgrade tab and the "listen without ads" badge. When off, the Go+ unlock is kept and the entry points stay visible
+
+[Rule]
+# Ad servers contacted by the app at launch: promoted content and header bidding (Aditude, Prebid).
+DOMAIN,promoted.soundcloud.com,REJECT
+DOMAIN,cloud.aditude.io,REJECT
+DOMAIN,aditude.prebid-server.com,REJECT
+DOMAIN,cache.prebid-server.com,REJECT
 
 [Script]
 http-response https://api-mobile.soundcloud.com/configuration/ios script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/SoundCloud/soundcloud.js,requires-body=true,timeout=10,argument=[{hide_upsells}],tag=SoundCloud Go+
