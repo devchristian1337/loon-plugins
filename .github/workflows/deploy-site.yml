@@ -1,0 +1,34 @@
+name: Deploy site
+
+# The site reads the plugins and changelog.json when it is built: a change here needs a new build.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Plugins/**"
+      - "changelog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # A plugin updated without its changelog entry stops here, before the deploy.
+      - run: npm test
+      - name: Ask Vercel for a new build
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::The VERCEL_DEPLOY_HOOK secret is missing: see Changelog in the README"
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 3 --output /dev/null --request POST "$DEPLOY_HOOK"

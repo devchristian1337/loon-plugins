@@ -197,7 +197,9 @@ The [changelog page](https://loon-plugins.vercel.app/changelog) of the site is b
 1. Update `#!date` in the `.lpx` file.
 2. Add an entry at the top of `changelog.json`, with a new `id`, the `plugins`, the same `date`, the `type` (`new`, `improved` or `fixed`) and the `text` in the six languages. `commit` is optional: leave it out when the entry is part of the same commit as the change.
 3. Run `npm test`: it fails when a plugin has a `#!date` newer than its latest entry, or when a language is missing.
-4. Push to `main`, wait 5 minutes for the GitHub cache, then redeploy the site.
+4. Push to `main`. The `Deploy site` workflow runs the tests and then asks Vercel for a new build of the site.
+
+The workflow needs a deploy hook, to be set up once: in the Vercel project of the site, open Settings > Git > Deploy Hooks and create one for the `main` branch, then save its URL in this repository as the `VERCEL_DEPLOY_HOOK` secret, under Settings > Secrets and variables > Actions. Anyone who has the URL can start a build, so never commit it.
 
 ## ⚠️ Disclaimer
 
