@@ -2,7 +2,9 @@
 // and, when the "hide_upsells" argument is on (default), empties the upgrade entry points
 // (Upgrade tab, "listen without ads" badge) it lists in upsells.
 // Recent app versions load those entry points from the GraphQL API instead: see soundcloud-upsells.js.
-// Any unexpected response (empty body, not JSON) is passed through unchanged.
+// The feature flags the server sends and this script does not know are kept, except the ad ones.
+// Any unexpected response (error status, empty body, not JSON, not a configuration) is passed
+// through unchanged.
 
 const plan = {
   vendor: "apple",
@@ -24,6 +26,29 @@ const features = [
   { name: "spotlight", enabled: false, plans: [] },
 ];
 
+// Ad feature flags this script does not know (ads_*, *_ad, ...): left out, they could turn ads on.
+const AD_FEATURE = /(?:^|_)(?:ads|ad(?:_|$))/;
+
+function isObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+// An error response is JSON too, but carries neither the plan nor the feature list.
+function isConfiguration(obj) {
+  const status = $response.status;
+  if (status !== undefined && Number(status) !== 200) return false;
+  return isObject(obj) && (isObject(obj.plan) || Array.isArray(obj.features));
+}
+
+// The flags above win over the server ones with the same name.
+function mergeFeatures(current) {
+  const known = new Set(features.map((f) => f.name));
+  const others = (Array.isArray(current) ? current : []).filter(
+    (f) => isObject(f) && !known.has(f.name) && !AD_FEATURE.test(String(f.name))
+  );
+  return features.concat(others);
+}
+
 function hideUpsells() {
   const value = typeof $argument === "object" && $argument ? $argument.hide_upsells : undefined;
   return value === undefined || value === true || value === "true";
@@ -31,10 +56,15 @@ function hideUpsells() {
 
 try {
   const obj = JSON.parse($response.body);
-  obj.plan = plan;
-  obj.features = features;
-  if (hideUpsells()) obj.upsells = {};
-  $done({ body: JSON.stringify(obj) });
+  if (!isConfiguration(obj)) {
+    console.log("SoundCloud: response left unchanged (not a configuration)");
+    $done({});
+  } else {
+    obj.plan = plan;
+    obj.features = mergeFeatures(obj.features);
+    if (hideUpsells()) obj.upsells = {};
+    $done({ body: JSON.stringify(obj) });
+  }
 } catch (e) {
   console.log(`SoundCloud: response left unchanged (${e})`);
   $done({});

@@ -185,7 +185,7 @@ The YouTube and Spotify scripts are built from readable sources:
 - `src/Spotify/proto.js` and the configuration snapshots in `src/Spotify/config` are the sources of `Scripts/Spotify/spot-proto-ev3.js`.
 - The scripts are generated with [terser](https://github.com/terser/terser): run `npm install` once, then `npm run build` from the repository root after every change to the sources.
 - Never edit the generated files by hand: the header of each one carries the SHA-256 of the source it was built from.
-- Run `npm test` from the repository root to test the X and Spotify scripts against their fixtures.
+- Run `npm test` from the repository root to test the X, Spotify, YouTube, SoundCloud and Tinder scripts against their fixtures.
 
 ## ⚠️ Disclaimer
 
